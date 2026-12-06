@@ -175,3 +175,95 @@ h1 em, h2 em { color: var(--deep-pink); font-weight: 600; }
         opacity: 0;
     }
 }
+
+.candle-section {
+    text-align: center;
+    margin: 50px auto;
+}
+
+.candle-section p {
+    color: #8e7485;
+    font-size: 14px;
+}
+
+.candle {
+    position: relative;
+    width: 60px;
+    height: 120px;
+    margin: 45px auto 20px;
+    cursor: pointer;
+}
+
+.candle-body {
+    position: absolute;
+    bottom: 0;
+    left: 12px;
+    width: 36px;
+    height: 90px;
+    border-radius: 6px 6px 4px 4px;
+    background: linear-gradient(90deg, #e879a7, #ffd2e2, #e879a7);
+    box-shadow: 0 5px 15px #e879a755;
+}
+
+.wick {
+    position: absolute;
+    bottom: 90px;
+    left: 29px;
+    width: 3px;
+    height: 12px;
+    background: #493343;
+}
+
+.flame {
+    position: absolute;
+    bottom: 100px;
+    left: 21px;
+    width: 18px;
+    height: 27px;
+    background: radial-gradient(ellipse at 50% 70%, #fff6a5 10%, #ffad42 55%, #ff7043 90%);
+    border-radius: 50% 50% 50% 50%;
+    transform-origin: bottom center;
+    animation: flicker .3s infinite alternate;
+    box-shadow: 0 0 22px #ffad42;
+}
+
+@keyframes flicker {
+    from { transform: rotate(-5deg) scale(1); }
+    to { transform: rotate(5deg) scale(1.08); }
+}
+
+.smoke {
+    display: none;
+    position: absolute;
+    bottom: 112px;
+    left: 18px;
+    font-size: 30px;
+    color: #aaa;
+}
+
+.candle.blown .flame {
+    animation: blowOut .4s forwards;
+}
+
+.candle.blown .smoke {
+    display: block;
+    animation: smokeUp 1.5s forwards;
+}
+
+@keyframes blowOut {
+    to {
+        transform: scale(0) rotate(40deg);
+        opacity: 0;
+    }
+}
+
+@keyframes smokeUp {
+    from { opacity: 0; transform: translateY(0); }
+    to { opacity: .7; transform: translateY(-45px); }
+}
+
+#wishMessage {
+    color: #c9578a;
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+}

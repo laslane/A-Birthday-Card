@@ -98,3 +98,16 @@ document.querySelectorAll('.effect-trigger').forEach(button => {
     });
 
 });
+
+const candle = document.getElementById('birthdayCandle');
+
+if (candle) {
+    candle.addEventListener('click', () => {
+        if (candle.classList.contains('blown')) return;
+
+        candle.classList.add('blown');
+
+        document.getElementById('wishMessage').textContent =
+            'your wish will come true 🌚';
+    });
+}
